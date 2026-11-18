@@ -1,0 +1,222 @@
+dx_code,description,category,profile,weight
+N80.0,Endometriosis of uterus,Endometriosis,none,0
+N80.1,Endometriosis of ovary,Endometriosis,none,0
+N80.2,Endometriosis of fallopian tube,Endometriosis,none,0
+N80.3,Endometriosis of pelvic peritoneum,Endometriosis,none,0
+N80.4,Endometriosis of rectovaginal septum and vagina,Endometriosis,none,0
+N80.5,Endometriosis of intestine,Endometriosis,none,0
+N80.6,Endometriosis in cutaneous scar,Endometriosis,none,0
+N80.8,Other endometriosis,Endometriosis,none,0
+N80.9,"Endometriosis, unspecified",Endometriosis,none,0
+Z00.00,Encounter for general adult medical examination without abnormal findings,Preventive,nonchild,8
+Z00.01,Encounter for general adult medical examination with abnormal findings,Preventive,nonchild,2
+Z00.129,Encounter for routine child health examination without abnormal findings,Preventive,child,12
+Z00.121,Encounter for routine child health examination with abnormal findings,Preventive,child,2
+Z23,Encounter for immunization,Preventive,all,3
+Z12.31,Encounter for screening mammogram for malignant neoplasm of breast,Preventive,f_older,6
+Z12.11,Encounter for screening for malignant neoplasm of colon,Preventive,older,3
+Z12.4,Encounter for screening for malignant neoplasm of cervix,Preventive,female,2
+Z01.419,Encounter for gynecological examination (general) (routine) without abnormal findings,Preventive,female,4
+Z13.220,Encounter for screening for lipoid disorders,Preventive,nonchild,1.5
+Z11.59,Encounter for screening for other viral diseases,Preventive,all,1
+Z71.3,Dietary counseling and surveillance,Preventive,nonchild,0.5
+Z79.899,Other long term (current) drug therapy,Preventive,older,2
+Z79.4,Long term (current) use of insulin,Preventive,older,0.4
+Z80.3,Family history of malignant neoplasm of breast,Preventive,female,0.5
+Z30.011,Encounter for initial prescription of contraceptive pills,Reproductive,f_adult,2.5
+Z30.015,Encounter for initial prescription of vaginal ring hormonal contraceptive,Reproductive,f_adult,0.4
+Z30.41,Encounter for surveillance of contraceptive pills,Reproductive,f_adult,2
+Z30.430,Encounter for insertion of intrauterine contraceptive device,Reproductive,f_adult,0.8
+Z31.41,Encounter for fertility testing,Reproductive,f_adult,0.3
+Z31.83,Encounter for assisted reproductive fertility procedure cycle,Reproductive,f_adult,0.1
+Z32.02,"Encounter for pregnancy test, result negative",Reproductive,f_adult,1
+N97.0,Female infertility associated with anovulation,Reproductive,f_adult,0.15
+N97.9,"Female infertility, unspecified",Reproductive,f_adult,0.3
+N98.1,Hyperstimulation of ovaries,Reproductive,f_adult,0.03
+E28.2,Polycystic ovarian syndrome,Reproductive,f_adult,1
+Z32.01,"Encounter for pregnancy test, result positive",Pregnancy,none,0
+O09.90,"Supervision of high risk pregnancy, unspecified, unspecified trimester",Pregnancy,none,0
+Z34.00,"Encounter for supervision of normal first pregnancy, unspecified trimester",Pregnancy,none,0
+Z34.90,"Encounter for supervision of normal pregnancy, unspecified, unspecified trimester",Pregnancy,none,0
+Z33.1,"Pregnant state, incidental",Pregnancy,none,0
+Z39.2,Encounter for routine postpartum follow-up,Pregnancy,none,0
+O80,Encounter for full-term uncomplicated delivery,Pregnancy,none,0
+O82,Encounter for cesarean delivery without indication,Pregnancy,none,0
+Z37.0,Single live birth,Pregnancy,none,0
+O24.419,"Gestational diabetes mellitus in pregnancy, unspecified control",Pregnancy,none,0
+O13.9,"Gestational [pregnancy-induced] hypertension without significant proteinuria, unspecified trimester",Pregnancy,none,0
+O21.0,Mild hyperemesis gravidarum,Pregnancy,none,0
+O03.9,Complete or unspecified spontaneous abortion without complication,Pregnancy,none,0
+N92.0,Excessive and frequent menstruation with regular cycle,Gynecologic,f_adult,1.2
+N92.6,"Irregular menstruation, unspecified",Gynecologic,f_adult,0.8
+N91.2,"Amenorrhea, unspecified",Gynecologic,f_adult,0.3
+N94.3,Premenstrual tension syndrome,Gynecologic,f_adult,0.2
+N94.4,Primary dysmenorrhea,Gynecologic,f_adult,0.2
+N94.5,Secondary dysmenorrhea,Gynecologic,f_adult,0.1
+N94.6,"Dysmenorrhea, unspecified",Gynecologic,f_adult,0.6
+N94.10,Unspecified dyspareunia,Gynecologic,female,0.15
+N83.209,"Unspecified ovarian cyst, unspecified side",Gynecologic,f_adult,0.5
+N73.9,"Female pelvic inflammatory disease, unspecified",Gynecologic,f_adult,0.15
+N76.0,Acute vaginitis,Gynecologic,female,1
+N95.0,Postmenopausal bleeding,Gynecologic,f_older,0.3
+N95.1,Menopausal and female climacteric states,Gynecologic,f_older,1.5
+N81.10,"Cystocele, unspecified",Gynecologic,f_older,0.2
+D25.1,Intramural leiomyoma of uterus,Gynecologic,female,0.15
+D25.9,"Leiomyoma of uterus, unspecified",Gynecologic,female,0.4
+N84.0,Polyp of corpus uteri,Gynecologic,female,0.2
+N85.00,"Endometrial hyperplasia, unspecified",Gynecologic,f_older,0.1
+R87.610,Atypical squamous cells of undetermined significance on cytologic smear of cervix (ASC-US),Gynecologic,f_adult,0.3
+N63.0,Unspecified lump in unspecified breast,Gynecologic,female,0.4
+R10.2,Pelvic and perineal pain,Pain,female,0.8
+R10.30,"Lower abdominal pain, unspecified",Pain,all,1
+R10.31,Right lower quadrant pain,Pain,all,0.6
+R10.84,Generalized abdominal pain,Pain,all,0.6
+R10.9,Unspecified abdominal pain,Pain,all,2
+R10.13,Epigastric pain,Pain,nonchild,0.6
+R07.9,"Chest pain, unspecified",Pain,nonchild,1
+N39.0,"Urinary tract infection, site not specified",Genitourinary,female,3
+N30.00,Acute cystitis without hematuria,Genitourinary,female,0.8
+R30.0,Dysuria,Genitourinary,all,0.6
+R35.0,Frequency of micturition,Genitourinary,older,0.4
+N32.81,Overactive bladder,Genitourinary,older,0.5
+N20.0,Calculus of kidney,Genitourinary,nonchild,0.5
+N18.9,"Chronic kidney disease, unspecified",Genitourinary,older,0.6
+N40.0,Benign prostatic hyperplasia without lower urinary tract symptoms,Genitourinary,m_older,2
+N40.1,Benign prostatic hyperplasia with lower urinary tract symptoms,Genitourinary,m_older,1.5
+N52.9,"Male erectile dysfunction, unspecified",Genitourinary,m_adult,1
+R97.20,Elevated prostate specific antigen [PSA],Genitourinary,m_older,0.5
+E29.1,Testicular hypofunction,Genitourinary,m_adult,0.4
+J06.9,"Acute upper respiratory infection, unspecified",Acute infection,all,6
+J02.9,"Acute pharyngitis, unspecified",Acute infection,young,3
+J02.0,Streptococcal pharyngitis,Acute infection,young,1.5
+J01.90,"Acute sinusitis, unspecified",Acute infection,nonchild,2
+J20.9,"Acute bronchitis, unspecified",Acute infection,all,1.5
+J18.9,"Pneumonia, unspecified organism",Acute infection,all,0.4
+J11.1,Influenza due to unidentified influenza virus with other respiratory manifestations,Acute infection,all,0.8
+J21.9,"Acute bronchiolitis, unspecified",Acute infection,child,1
+H66.90,"Otitis media, unspecified, unspecified ear",Acute infection,child,6
+H65.90,"Unspecified nonsuppurative otitis media, unspecified ear",Acute infection,child,1.5
+H10.9,Unspecified conjunctivitis,Acute infection,young,1
+R50.9,"Fever, unspecified",Acute infection,child,2
+A09,"Infectious gastroenteritis and colitis, unspecified",Acute infection,all,1
+B34.9,"Viral infection, unspecified",Acute infection,young,2
+B01.9,Varicella without complication,Acute infection,child,0.2
+B08.4,Enteroviral vesicular stomatitis with exanthem,Acute infection,child,0.5
+K52.9,"Noninfective gastroenteritis and colitis, unspecified",Acute infection,all,0.6
+L03.115,Cellulitis of right lower limb,Acute infection,nonchild,0.3
+J35.01,Chronic tonsillitis,Acute infection,child,0.5
+J30.9,"Allergic rhinitis, unspecified",Respiratory,all,2
+J30.2,Other seasonal allergic rhinitis,Respiratory,all,1
+J32.9,"Chronic sinusitis, unspecified",Respiratory,nonchild,0.6
+J45.909,"Unspecified asthma, uncomplicated",Respiratory,all,2
+J45.20,"Mild intermittent asthma, uncomplicated",Respiratory,young,1
+J44.9,"Chronic obstructive pulmonary disease, unspecified",Respiratory,older,1
+J44.1,Chronic obstructive pulmonary disease with (acute) exacerbation,Respiratory,older,0.3
+R06.02,Shortness of breath,Respiratory,nonchild,0.8
+G47.33,Obstructive sleep apnea (adult) (pediatric),Respiratory,older,1
+L70.0,Acne vulgaris,Skin,young,1.5
+L30.9,"Dermatitis, unspecified",Skin,all,1.5
+L20.9,"Atopic dermatitis, unspecified",Skin,young,1.2
+L40.0,Psoriasis vulgaris,Skin,nonchild,0.5
+B35.1,Tinea unguium,Skin,older,0.4
+L57.0,Actinic keratosis,Skin,older,1
+D22.9,"Melanocytic nevi, unspecified",Skin,nonchild,0.8
+L72.0,Epidermal cyst,Skin,nonchild,0.4
+S93.401A,"Sprain of unspecified ligament of right ankle, initial encounter",Musculoskeletal,young,1
+S39.012A,"Strain of muscle, fascia and tendon of lower back, initial encounter",Musculoskeletal,nonchild,0.8
+M54.9,"Dorsalgia, unspecified",Musculoskeletal,nonchild,2.5
+M54.2,Cervicalgia,Musculoskeletal,nonchild,1
+M54.16,"Radiculopathy, lumbar region",Musculoskeletal,nonchild,0.6
+M54.6,Pain in thoracic spine,Musculoskeletal,nonchild,0.3
+M62.830,Muscle spasm of back,Musculoskeletal,nonchild,0.5
+M25.561,Pain in right knee,Musculoskeletal,nonchild,1
+M25.562,Pain in left knee,Musculoskeletal,nonchild,1
+M25.511,Pain in right shoulder,Musculoskeletal,nonchild,0.8
+M17.0,Bilateral primary osteoarthritis of knee,Musculoskeletal,older,1
+M17.11,"Unilateral primary osteoarthritis, right knee",Musculoskeletal,older,0.8
+M17.9,"Osteoarthritis of knee, unspecified",Musculoskeletal,older,1
+M19.90,"Unspecified osteoarthritis, unspecified site",Musculoskeletal,older,1
+M81.0,Age-related osteoporosis without current pathological fracture,Musculoskeletal,f_older,1.5
+M85.80,"Other specified disorders of bone density and structure, unspecified site",Musculoskeletal,f_older,0.8
+M06.9,"Rheumatoid arthritis, unspecified",Musculoskeletal,older,0.4
+M10.9,"Gout, unspecified",Musculoskeletal,m_older,0.8
+M77.10,"Lateral epicondylitis, unspecified elbow",Musculoskeletal,nonchild,0.3
+M72.2,Plantar fascial fibromatosis,Musculoskeletal,nonchild,0.6
+G56.00,"Carpal tunnel syndrome, unspecified upper limb",Musculoskeletal,nonchild,0.4
+I10,Essential (primary) hypertension,Cardiometabolic,older,8
+E78.5,"Hyperlipidemia, unspecified",Cardiometabolic,older,6
+E78.00,"Pure hypercholesterolemia, unspecified",Cardiometabolic,older,1.5
+E78.2,Mixed hyperlipidemia,Cardiometabolic,older,1.5
+E11.9,Type 2 diabetes mellitus without complications,Cardiometabolic,older,4
+E11.65,Type 2 diabetes mellitus with hyperglycemia,Cardiometabolic,older,1
+E11.22,Type 2 diabetes mellitus with diabetic chronic kidney disease,Cardiometabolic,older,0.3
+R73.03,Prediabetes,Cardiometabolic,nonchild,1.5
+E66.9,"Obesity, unspecified",Cardiometabolic,nonchild,2
+E66.01,Morbid (severe) obesity due to excess calories,Cardiometabolic,nonchild,0.6
+Z68.41,"Body mass index [BMI] 40.0-44.9, adult",Cardiometabolic,nonchild,0.3
+E03.9,"Hypothyroidism, unspecified",Cardiometabolic,female,2.5
+E05.90,"Thyrotoxicosis, unspecified without thyrotoxic crisis or storm",Cardiometabolic,female,0.2
+E55.9,"Vitamin D deficiency, unspecified",Cardiometabolic,nonchild,2
+D64.9,"Anemia, unspecified",Cardiometabolic,all,1
+D50.9,"Iron deficiency anemia, unspecified",Cardiometabolic,female,1.2
+E87.6,Hypokalemia,Cardiometabolic,older,0.3
+I25.10,Atherosclerotic heart disease of native coronary artery without angina pectoris,Cardiometabolic,older,1.2
+I48.91,Unspecified atrial fibrillation,Cardiometabolic,older,0.8
+I50.9,"Heart failure, unspecified",Cardiometabolic,older,0.4
+I73.9,"Peripheral vascular disease, unspecified",Cardiometabolic,older,0.3
+I49.9,"Cardiac arrhythmia, unspecified",Cardiometabolic,nonchild,0.3
+I83.90,Asymptomatic varicose veins of unspecified lower extremity,Cardiometabolic,female,0.2
+I63.9,"Cerebral infarction, unspecified",Cardiometabolic,older,0.1
+R00.2,Palpitations,Cardiometabolic,nonchild,0.6
+K21.9,Gastro-esophageal reflux disease without esophagitis,Digestive,nonchild,2.5
+K58.9,Irritable bowel syndrome without diarrhea,Digestive,nonchild,0.6
+K58.0,Irritable bowel syndrome with diarrhea,Digestive,nonchild,0.3
+K59.00,"Constipation, unspecified",Digestive,all,1
+K57.30,Diverticulosis of large intestine without perforation or abscess without bleeding,Digestive,older,0.8
+K29.70,"Gastritis, unspecified, without bleeding",Digestive,nonchild,0.5
+K80.20,Calculus of gallbladder without cholecystitis without obstruction,Digestive,nonchild,0.3
+K64.9,Unspecified hemorrhoids,Digestive,nonchild,0.5
+K35.80,Unspecified acute appendicitis,Digestive,young,0.1
+K50.90,"Crohn's disease, unspecified, without complications",Digestive,nonchild,0.15
+K51.90,"Ulcerative colitis, unspecified, without complications",Digestive,nonchild,0.15
+K76.0,"Fatty (change of) liver, not elsewhere classified",Digestive,nonchild,0.6
+R19.7,"Diarrhea, unspecified",Digestive,all,0.6
+R11.2,"Nausea with vomiting, unspecified",Digestive,all,0.6
+D12.6,"Benign neoplasm of colon, unspecified",Digestive,older,0.6
+G43.909,"Migraine, unspecified, not intractable, without status migrainosus",Neurologic,female,1.5
+G43.009,"Migraine without aura, not intractable, without status migrainosus",Neurologic,female,0.5
+G43.109,"Migraine with aura, not intractable, without status migrainosus",Neurologic,female,0.3
+G44.209,"Tension-type headache, unspecified, not intractable",Neurologic,nonchild,0.5
+G40.909,"Epilepsy, unspecified, not intractable, without status epilepticus",Neurologic,all,0.2
+G35,Multiple sclerosis,Neurologic,female,0.1
+G62.9,"Polyneuropathy, unspecified",Neurologic,older,0.3
+G25.81,Restless legs syndrome,Neurologic,older,0.3
+G47.00,"Insomnia, unspecified",Neurologic,nonchild,1
+R42,Dizziness and giddiness,Neurologic,nonchild,0.6
+H81.10,"Benign paroxysmal vertigo, unspecified ear",Neurologic,older,0.3
+F32.9,"Major depressive disorder, single episode, unspecified",Mental health,nonchild,2
+F33.1,"Major depressive disorder, recurrent, moderate",Mental health,nonchild,0.6
+F41.9,"Anxiety disorder, unspecified",Mental health,nonchild,2
+F41.1,Generalized anxiety disorder,Mental health,nonchild,1
+F43.10,"Post-traumatic stress disorder, unspecified",Mental health,nonchild,0.3
+F43.23,Adjustment disorder with mixed anxiety and depressed mood,Mental health,nonchild,0.4
+F31.9,"Bipolar disorder, unspecified",Mental health,nonchild,0.2
+F90.0,"Attention-deficit hyperactivity disorder, predominantly inattentive type",Mental health,young,0.6
+F90.2,"Attention-deficit hyperactivity disorder, combined type",Mental health,child,0.8
+F84.0,Autistic disorder,Mental health,child,0.3
+F17.210,"Nicotine dependence, cigarettes, uncomplicated",Mental health,nonchild,0.8
+F10.20,"Alcohol dependence, uncomplicated",Mental health,nonchild,0.2
+F11.20,"Opioid dependence, uncomplicated",Mental health,nonchild,0.1
+H52.13,"Myopia, bilateral",Eye and ear,young,0.8
+H40.9,Unspecified glaucoma,Eye and ear,older,0.4
+H25.9,Unspecified age-related cataract,Eye and ear,older,0.6
+H61.20,"Impacted cerumen, unspecified ear",Eye and ear,all,0.6
+C50.919,Malignant neoplasm of unspecified site of unspecified female breast,Neoplasm,f_older,0.4
+Z85.3,Personal history of malignant neoplasm of breast,Neoplasm,f_older,0.3
+C61,Malignant neoplasm of prostate,Neoplasm,m_older,0.4
+C18.9,"Malignant neoplasm of colon, unspecified",Neoplasm,older,0.1
+C43.9,"Malignant melanoma of skin, unspecified",Neoplasm,older,0.1
+C44.91,"Basal cell carcinoma of skin, unspecified",Neoplasm,older,0.3
+C73,Malignant neoplasm of thyroid gland,Neoplasm,female,0.05
+C56.9,Malignant neoplasm of unspecified ovary,Neoplasm,f_older,0.03
+C54.1,Malignant neoplasm of endometrium,Neoplasm,f_older,0.05

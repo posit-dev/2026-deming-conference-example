@@ -1,0 +1,213 @@
+version: "0.2.0"
+
+tables:
+  candidates:
+    description: >
+      Synthetic claims data (not real patients) from 500,000 commercially insured
+      enrollees, 2018-2023. One row per patient and study population. Endometriosis:
+      everyone with an endometriosis claim (ICD-10 N80*), index date = first N80 claim.
+      Pregnancy: every patient with a pregnancy claim, index date = estimated start of
+      her first observed pregnancy. A patient can appear in both populations, so
+      identify rows by (population, patient_id). The dashboard shows one population
+      at a time and filters this table.
+    columns:
+      - name: population
+        type: enum
+        values: [endometriosis, pregnancy]
+        description: Study population. Always filter on it.
+      - name: patient_id
+        type: string
+        description: Synthetic patient identifier.
+      - name: sex
+        type: enum
+        values: [F, M]
+        description: A few men carry a miscoded N80 or prenatal claim.
+      - name: age_at_index
+        type: number
+        description: Age in years at the index date.
+      - name: age_band
+        type: enum
+        values: ["<18", "18-24", "25-34", "35-44", "45-50", ">50"]
+        description: Age band at the index date.
+      - name: region
+        type: enum
+        values: [Northeast, Midwest, South, West]
+        description: US Census region.
+      - name: urbanicity
+        type: enum
+        values: [Urban, Rural]
+        description: Urban or rural residence.
+      - name: plan_type
+        type: enum
+        values: [PPO, HMO, HDHP, POS, Other]
+        description: Insurance plan type.
+      - name: index_date
+        type: date
+        description: >
+          Endometriosis: date of the first N80 claim. Pregnancy: estimated pregnancy
+          start, 273 days before the delivery claim, or 35 days before the first
+          pregnancy claim when no delivery is seen.
+      - name: index_year
+        type: enum
+        description: Year of the index date. Some pregnancy index dates fall in 2017, before the data starts.
+      - name: n_index_claims
+        type: number
+        description: Endometriosis claims, or pregnancy claims in the episode. Studies often require 2 or more.
+      - name: pre_enrolled_days
+        type: number
+        description: Days of continuous enrollment before the index date (365 = 12 months). Missing if not enrolled on the index date.
+      - name: post_enrolled_days
+        type: number
+        description: Days of continuous enrollment after the index date. Missing if not enrolled on the index date.
+      - name: rx_coverage
+        type: enum
+        values: [Y, N]
+        description: Whether the patient has pharmacy benefits.
+      - name: baseline_pelvic_pain
+        type: enum
+        values: ["No", "Yes"]
+        description: Endometriosis only. R10.2, N94.6 or N94.10 in the 12 months up to and including the index date.
+      - name: baseline_infertility
+        type: enum
+        values: ["No", "Yes"]
+        description: Endometriosis only. N97.9 in the 12 months up to and including the index date.
+      - name: baseline_depression_anxiety
+        type: enum
+        values: ["No", "Yes"]
+        description: Endometriosis only. F32.9 or F41.9 in the 12 months up to and including the index date.
+      - name: tx_gnrh_antagonist
+        type: string
+        description: Endometriosis only. TRUE if the patient filled a GnRH antagonist on or after the index date. Other tx_* columns work the same way for their drug class.
+      - name: pregnancy_outcome
+        type: enum
+        values: [Live birth, Pregnancy loss, Not observed]
+        description: Pregnancy only. Outcome of the episode. Not observed = still pregnant or left the data.
+      - name: cx_any
+        type: string
+        description: >
+          Pregnancy only. TRUE if a contraceptive was filled in the 12 months before the
+          index date. cx_combined_pill, cx_vaginal_ring, cx_progestin_pill and cx_injection
+          work the same way for one method.
+      - name: cx_at_conception
+        type: string
+        description: Pregnancy only. TRUE if the days supplied by a contraceptive fill cover the index date (conceived while on the method).
+      - name: contraceptive_method
+        type: enum
+        values: [None, Combined pill, Vaginal ring, Progestin-only pill, Injection]
+        description: Pregnancy only. Method of the last contraceptive fill in the 12 months before index.
+      - name: conceived_on_contraceptive
+        type: enum
+        values: ["No", "Yes"]
+        description: Pregnancy only. Same as cx_at_conception, as Yes/No.
+
+  diagnoses:
+    description: >
+      Every diagnosis claim line for the patients in candidates, before and after their
+      index date, once per population. Use it to find patients with specific ICD-10 codes
+      in a time window. Join to candidates on population and patient_id.
+    columns:
+      - name: population
+        type: enum
+        values: [endometriosis, pregnancy]
+        description: Which candidates row (and so which index date) days_from_index is relative to.
+      - name: patient_id
+        type: string
+        constraints: [foreign_key]
+        description: References candidates.patient_id.
+      - name: service_date
+        type: date
+        description: Date of service.
+      - name: setting
+        type: enum
+        values: [Outpatient, Inpatient, Emergency]
+        description: Care setting of the claim.
+      - name: dx_code
+        type: string
+        constraints: [foreign_key]
+        description: ICD-10-CM code with the dot, e.g. G43.909. References dx_codes.dx_code.
+      - name: days_from_index
+        type: number
+        description: service_date minus the index date, in days. Negative = before index.
+
+  prescriptions:
+    description: >
+      Every pharmacy fill for the patients in candidates, once per population, with
+      days from that population's index date. Join to candidates on population and patient_id.
+    columns:
+      - name: population
+        type: enum
+        values: [endometriosis, pregnancy]
+        description: Which candidates row days_from_index is relative to.
+      - name: patient_id
+        type: string
+        constraints: [foreign_key]
+        description: References candidates.patient_id.
+      - name: fill_date
+        type: date
+        description: Dispensing date.
+      - name: drug_name
+        type: string
+        constraints: [foreign_key]
+        description: References drugs.drug_name.
+      - name: drug_class
+        type: string
+        description: Therapeutic class. Not the same as contraceptive use; see drugs.contraceptive_method.
+      - name: days_supply
+        type: number
+        description: Days supplied. A fill covers fill_date through fill_date + days_supply - 1.
+      - name: days_from_index
+        type: number
+        description: fill_date minus the index date, in days. Negative = before index.
+
+  drugs:
+    description: Lookup of every drug in the data.
+    columns:
+      - name: drug_name
+        type: string
+        constraints: [primary_key]
+        description: Generic name.
+      - name: drug_class
+        type: string
+        description: Therapeutic class.
+      - name: contraceptive_method
+        type: string
+        description: >
+          Combined pill, Vaginal ring, Progestin-only pill or Injection, or null if the
+          drug is not a contraceptive. The Progestin class holds both a contraceptive
+          (the injection) and an endometriosis treatment (norethindrone acetate).
+
+  dx_codes:
+    description: Lookup of every ICD-10-CM code that appears in the data, with its description and a broad category.
+    columns:
+      - name: dx_code
+        type: string
+        constraints: [primary_key]
+        description: ICD-10-CM code with the dot.
+      - name: description
+        type: string
+        description: Official-style code description.
+      - name: category
+        type: string
+        description: Broad grouping, e.g. Endometriosis, Pregnancy, Reproductive, Mental health.
+
+relationships:
+  - description: Each candidate has many diagnosis claims.
+    cardinality: one-to-many
+    join: candidates.population = diagnoses.population AND candidates.patient_id = diagnoses.patient_id
+  - description: Each candidate has many pharmacy fills.
+    cardinality: one-to-many
+    join: candidates.population = prescriptions.population AND candidates.patient_id = prescriptions.patient_id
+  - description: Each diagnosis claim has one code description.
+    cardinality: many-to-one
+    join: diagnoses.dx_code = dx_codes.dx_code
+  - description: Each fill has one drug.
+    cardinality: many-to-one
+    join: prescriptions.drug_name = drugs.drug_name
+
+glossary:
+  index date: Endometriosis, the first N80 claim. Pregnancy, the estimated pregnancy start (candidates.index_date).
+  baseline: The 12 months before index, including the index date (days_from_index between -365 and 0).
+  follow-up: Time after the index date (days_from_index >= 0).
+  code group: A 3-character ICD-10 category such as G43 (migraine). Match it with dx_code LIKE 'G43%'.
+  contraceptive failure: A pregnancy that starts while a contraceptive fill still covers the date (cx_at_conception).
+  pregnancy codes: O codes, Z32.01 (positive test), Z33.1, Z34*, Z37*. Z32.02 is a negative test and Z30* is contraceptive management, so neither means pregnant.
