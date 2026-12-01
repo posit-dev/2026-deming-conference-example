@@ -5,7 +5,7 @@
 # pregnancy), define a cohort, then see how many patients land in each
 # subgroup and which fall below a minimum cell size.
 #
-# Data: synthetic claims in data/rwe.duckdb (see data/README.md). Override the
+# Data: synthetic claims in app/data/rwe.duckdb (see ../data/README.md). Override the
 # location with the RWE_DB_PATH environment variable.
 # Chat: querychat over the candidate table, using Anthropic. Enabled
 # when ANTHROPIC_API_KEY is set (see R/llm.R). The chat can also set the
@@ -33,7 +33,7 @@ pal <- brand_info()$color$palette
 
 # Data ------------------------------------------------------------------------
 
-db_path <- Sys.getenv("RWE_DB_PATH", "../data/rwe.duckdb")
+db_path <- Sys.getenv("RWE_DB_PATH", "data/rwe.duckdb")
 db_drv <- duckdb::duckdb(db_path, read_only = TRUE)
 con <- DBI::dbConnect(db_drv)
 candidates <- load_candidates(con)
