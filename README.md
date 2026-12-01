@@ -13,7 +13,7 @@ All data is simulated. See [data/README.md](data/README.md) for the schema and w
    ```sh
    Rscript data-raw/simulate_endo_data.R
    ```
-3. **Chat key (optional):** add `AZURE_AI_API_KEY=...` to `~/.Renviron`. Never commit it or paste it anywhere. If the project folder has its own `.Renviron`, R reads that one instead. Restart R after editing. To check it loaded: `nzchar(Sys.getenv("AZURE_AI_API_KEY"))`.
+3. **Chat key (optional):** add `ANTHROPIC_API_KEY=...` to `~/.Renviron`. Never commit it or paste it anywhere. If the project folder has its own `.Renviron`, R reads that one instead. Restart R after editing. To check it loaded: `nzchar(Sys.getenv("ANTHROPIC_API_KEY"))`.
 4. **Model (optional):** set `RWE_LLM_MODEL` to `gpt-6.1-sol` (default), `claude-haiku-5-5`, `grok-4-1-fast-reasoning` or `grok-4.7`.
 5. **Run:** `shiny::runApp("app")`. Without a key the app still works, and a yellow banner says the chat is off.
 
@@ -26,7 +26,7 @@ All data is simulated. See [data/README.md](data/README.md) for the schema and w
 | `app/app.R` | The Shiny app: Feasibility, Data explorer, About the data |
 | `app/R/cohort.R` | Study populations, cohort criteria, attrition, subgroup counts |
 | `app/R/plots.R` | Attrition and subgroup charts |
-| `app/R/llm.R` | Azure AI Foundry client for the chat |
+| `app/R/llm.R` | Anthropic client for the chat |
 | `app/R/chat_tools.R` | Chat tool that sets the cohort sidebar |
 | `app/querychat/` | What the chat is told: data dictionary, instructions, greeting |
 
@@ -121,7 +121,7 @@ Optional: restart with `RWE_LLM_MODEL=grok-4.7` and repeat prompt 1. Models diff
 
 ## Troubleshooting
 
-- **No chat panel:** the key isn't loaded. Restart R and check `nzchar(Sys.getenv("AZURE_AI_API_KEY"))`.
+- **No chat panel:** the key isn't loaded. Restart R and check `nzchar(Sys.getenv("ANTHROPIC_API_KEY"))`.
 - **"read_only can't be applied to the database instance":** an earlier connection in the same R session still holds the file. The generator and the app now release it themselves. If you opened your own connection, run `DBI::dbDisconnect(con)` and `duckdb::duckdb_shutdown(drv)`, or restart R.
 - **Numbers differ from this script:** rebuild the data with the generator. It always produces the same database.
 
