@@ -20,6 +20,9 @@ library(dplyr)
 library(ggplot2)
 library(reactable)
 library(querychat)
+# bs_theme(brand = TRUE) loads brand.yml dynamically; this call lets Publisher
+# detect the dependency
+library(brand.yml)
 
 source("R/theme_brand.R")
 source("R/cohort.R")
